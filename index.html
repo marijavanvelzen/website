@@ -1,11 +1,117 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <title>Marija van Velzen</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Marija van Velzen</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #ffffff;
+      color: #222222;
+      font-family: Arial, Helvetica, sans-serif;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    main {
+      width: 100%;
+      padding: 60px 24px;
+    }
+
+    .intro {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: block;
+      width: 250px;
+      max-width: 65vw;
+      height: auto;
+      margin: 0 auto 55px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      margin: 0 0 18px;
+    }
+
+    .services {
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      color: #555555;
+      margin: 0;
+    }
+
+    .coming-soon {
+      margin-top: 85px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #888888;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 40px 22px;
+      }
+
+      .logo {
+        width: 190px;
+        margin-bottom: 42px;
+      }
+
+      h1 {
+        font-size: 37px;
+        letter-spacing: -1.5px;
+      }
+
+      .services {
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .coming-soon {
+        margin-top: 65px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <h1>Marija van Velzen</h1>
-    <p>coming sooooooon</p>
+  <main>
+    <div class="intro">
+
+      <img src="logo.png" alt="Marija van Velzen" class="logo">
+
+      <h1>Marija van Velzen</h1>
+
+      <p class="services">
+        Letters · Kalligrafie · Logo's
+      </p>
+
+      <p class="coming-soon">
+        Coming soon
+      </p>
+
+    </div>
+  </main>
 </body>
 </html>
