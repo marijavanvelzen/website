@@ -1,1 +1,112 @@
+/* ==========================================================================
+   Marija van Velzen - style.css
+   ========================================================================== */
 
+
+/* Variabelen
+   ========================================================================== */
+
+:root {
+  --color-bg:     #ffffff;
+  --color-text:   #222222;
+  --color-muted:  #555555;
+  --color-subtle: #888888;
+
+  --font-base: Arial, Helvetica, sans-serif;
+}
+
+
+/* Basis
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+main {
+  width: 100%;
+  padding: 60px 24px;
+}
+
+
+/* Intro
+   ========================================================================== */
+
+.intro {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: block;
+  width: 250px;
+  max-width: 65vw;
+  height: auto;
+  margin: 0 auto 55px;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 58px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  margin: 0 0 18px;
+}
+
+.services {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.coming-soon {
+  margin-top: 85px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--color-subtle);
+  text-transform: uppercase;
+}
+
+
+/* Mobiel
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  main {
+    padding: 40px 22px;
+  }
+
+  .logo {
+    width: 190px;
+    margin-bottom: 42px;
+  }
+
+  h1 {
+    font-size: 37px;
+    letter-spacing: -1.5px;
+  }
+
+  .services {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .coming-soon {
+    margin-top: 65px;
+  }
+}
