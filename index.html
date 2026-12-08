@@ -4,154 +4,161 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Marija van Velzen | Letters, kalligrafie en logo's</title>
-  <meta name="description" content="Marija van Velzen maakt letters, kalligrafie en logo's met de hand.">
+  <title>Marija van Velzen | Kalligrafie, letterschilderingen en logo's</title>
+  <meta name="description" content="Marija van Velzen maakt kalligrafie, letterschilderingen en logo's. Bekijk haar werk.">
 
   <link rel="icon" type="image/png" href="images/favicon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=IBM+Plex+Mono&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Instrument+Sans:ital,wght@1,400&display=swap">
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <script src="js/main.js?v=4" defer></script>
 </head>
 
 <body>
 
   <header class="site-header">
-    <a href="#top" class="site-logo">
-      <img src="images/logo.png" alt="Marija van Velzen">
-    </a>
+    <a href="#top" class="site-name">Marija van Velzen</a>
 
     <nav class="site-nav" aria-label="Hoofdmenu">
       <a href="#werk">Werk</a>
       <a href="#over">Over</a>
-      <a href="#contact" class="is-accent">Contact</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
 
   <main id="top">
 
-    <!-- Intro -->
-    <section class="section intro">
-      <h1 class="intro-title">
-        Letters, kalligrafie en logo's. Met de hand gemaakt.
-      </h1>
-
-      <div class="collage">
-        <img src="images/intro-01.jpg" alt="" class="collage-1">
-        <img src="images/intro-02.jpg" alt="" class="collage-2">
-        <img src="images/intro-03.jpg" alt="" class="collage-3">
-        <img src="images/intro-04.jpg" alt="" class="collage-4">
-        <img src="images/intro-05.jpg" alt="" class="collage-5">
-      </div>
-    </section>
-
-
     <!-- Werk -->
-    <section class="section" id="werk">
-      <p class="section-label">(01) Werk</p>
+    <section class="work" id="werk" aria-label="Werk">
 
-      <ul class="work-grid">
-        <li class="work-item">
-          <img src="images/werk-01.jpg" alt="Titel van het werk" loading="lazy">
-          <div class="work-caption">
-            <span class="work-index">A</span>
-            <p><span class="work-title">Titel van het werk</span><br>
-              <span class="work-type">Kalligrafie</span></p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <img src="images/werk-02.jpg" alt="Titel van het werk" loading="lazy">
-          <div class="work-caption">
-            <span class="work-index">B</span>
-            <p><span class="work-title">Titel van het werk</span><br>
-              <span class="work-type">Logo</span></p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <img src="images/werk-03.jpg" alt="Titel van het werk" loading="lazy">
-          <div class="work-caption">
-            <span class="work-index">C</span>
-            <p><span class="work-title">Titel van het werk</span><br>
-              <span class="work-type">Letters</span></p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <img src="images/werk-04.jpg" alt="Titel van het werk" loading="lazy">
-          <div class="work-caption">
-            <span class="work-index">D</span>
-            <p><span class="work-title">Titel van het werk</span><br>
-              <span class="work-type">Kalligrafie</span></p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <img src="images/werk-05.jpg" alt="Titel van het werk" loading="lazy">
-          <div class="work-caption">
-            <span class="work-index">E</span>
-            <p><span class="work-title">Titel van het werk</span><br>
-              <span class="work-type">Logo</span></p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <img src="images/werk-06.jpg" alt="Titel van het werk" loading="lazy">
-          <div class="work-caption">
-            <span class="work-index">F</span>
-            <p><span class="work-title">Titel van het werk</span><br>
-              <span class="work-type">Letters</span></p>
-          </div>
-        </li>
+      <ul class="filters">
+        <li><button type="button" data-filter="kalligrafie">Kalligrafie</button></li>
+        <li><button type="button" data-filter="letterschilderingen">Letterschilderingen</button></li>
+        <li><button type="button" data-filter="logos">Logo's</button></li>
       </ul>
+
+      <div class="carousel">
+        <ul class="carousel-track">
+
+          <li class="project project--square" data-category="kalligrafie">
+            <figure>
+              <div class="project-media">
+                <img src="images/werk-01.jpg" alt="Korte beschrijving van het werk" loading="lazy">
+              </div>
+              <figcaption>Project 1</figcaption>
+            </figure>
+          </li>
+
+          <li class="project project--wide" data-category="letterschilderingen">
+            <figure>
+              <div class="project-media">
+                <img src="images/werk-02.jpg" alt="Korte beschrijving van het werk" loading="lazy">
+              </div>
+              <figcaption>Project 2</figcaption>
+            </figure>
+          </li>
+
+          <li class="project project--square" data-category="logos">
+            <figure>
+              <div class="project-media">
+                <img src="images/werk-03.jpg" alt="Korte beschrijving van het werk" loading="lazy">
+              </div>
+              <figcaption>Project 3</figcaption>
+            </figure>
+          </li>
+
+          <li class="project project--tall" data-category="kalligrafie">
+            <figure>
+              <div class="project-media">
+                <img src="images/werk-04.jpg" alt="Korte beschrijving van het werk" loading="lazy">
+              </div>
+              <figcaption>Project 4</figcaption>
+            </figure>
+          </li>
+
+          <li class="project project--wide" data-category="logos">
+            <figure>
+              <div class="project-media">
+                <img src="images/werk-05.jpg" alt="Korte beschrijving van het werk" loading="lazy">
+              </div>
+              <figcaption>Project 5</figcaption>
+            </figure>
+          </li>
+
+          <li class="project project--square" data-category="letterschilderingen">
+            <figure>
+              <div class="project-media">
+                <img src="images/werk-06.jpg" alt="Korte beschrijving van het werk" loading="lazy">
+              </div>
+              <figcaption>Project 6</figcaption>
+            </figure>
+          </li>
+
+        </ul>
+
+        <button type="button" class="carousel-button carousel-button--prev" aria-label="Vorige">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+        </button>
+        <button type="button" class="carousel-button carousel-button--next" aria-label="Volgende">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+        </button>
+      </div>
+
+      <a href="#top" class="work-mark" aria-label="Marija van Velzen">
+        <img src="images/favicon.png" alt="">
+      </a>
+
     </section>
 
 
     <!-- Over -->
-    <section class="section" id="over">
-      <p class="section-label">(02) Over</p>
+    <section class="about" id="over">
+      <h2 class="section-title">Over</h2>
 
-      <p class="statement">
-        Hier komt een paar zinnen over waarom je dit werk doet. Wat trekt je
-        in letters, wat wil je dat mensen voelen als ze je werk zien?
-      </p>
-
-      <ol class="principles">
-        <li>Een korte gedachte over je werkwijze, bijvoorbeeld over het
-          handwerk en de tijd die je ergens in steekt.</li>
-        <li>Een tweede gedachte, bijvoorbeeld over hoe je samenwerkt met
-          opdrachtgevers.</li>
-        <li>Een derde gedachte, bijvoorbeeld over wat een goed logo of een
-          goede letter voor jou maakt.</li>
-      </ol>
+      <div class="about-text">
+        <p>
+          Hier komt een korte tekst over Marija: waarom ze met letters werkt,
+          wat ze mooi vindt aan handwerk en wat mensen mogen verwachten als ze
+          met haar samenwerken.
+        </p>
+        <p>
+          Een tweede alinea kan gaan over haar werkwijze, opleiding of de
+          opdrachten die ze graag doet.
+        </p>
+      </div>
     </section>
 
 
     <!-- Contact -->
-    <section class="section contact" id="contact">
-      <p class="section-label">(03) Contact</p>
+    <section class="contact" id="contact">
+      <h2 class="section-title">Contact</h2>
 
-      <h2 class="contact-title">Samen iets maken?</h2>
-
-      <a href="mailto:hallo@marijavanvelzen.nl" class="contact-mail">
-        hallo@marijavanvelzen.nl
-      </a>
-
-      <ul class="contact-links">
+      <ul class="contact-list">
+        <li><a href="mailto:hallo@marijavanvelzen.nl">hallo@marijavanvelzen.nl</a></li>
         <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
-
-      <footer class="site-footer">
-        <p>&copy; 2026 Marija van Velzen</p>
-        <a href="#top">Naar boven</a>
-      </footer>
     </section>
 
   </main>
+
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Marija van Velzen</p>
+    <a href="#top">Naar boven</a>
+  </footer>
+
+
+  <dialog class="lightbox" aria-label="Werk vergroot">
+    <button type="button" class="lightbox-close" aria-label="Sluiten">Sluiten</button>
+    <figure>
+      <div class="lightbox-media"></div>
+      <figcaption></figcaption>
+    </figure>
+  </dialog>
 
 </body>
 </html>
