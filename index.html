@@ -11,10 +11,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Instrument+Sans:ital,wght@1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Instrument+Sans:ital,wght@0,400;1,400&display=swap">
 
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script src="js/main.js?v=4" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/main.js?v=5" defer></script>
 </head>
 
 <body>
@@ -35,82 +35,115 @@
     <!-- Werk -->
     <section class="work" id="werk" aria-label="Werk">
 
-      <ul class="filters">
-        <li><button type="button" data-filter="kalligrafie">Kalligrafie</button></li>
-        <li><button type="button" data-filter="letterschilderingen">Letterschilderingen</button></li>
-        <li><button type="button" data-filter="logos">Logo's</button></li>
-      </ul>
-
-      <div class="carousel">
-        <ul class="carousel-track">
-
-          <li class="project project--square" data-category="kalligrafie">
-            <figure>
-              <div class="project-media">
-                <img src="images/werk-01.jpg" alt="Korte beschrijving van het werk" loading="lazy">
-              </div>
-              <figcaption>Project 1</figcaption>
-            </figure>
-          </li>
-
-          <li class="project project--wide" data-category="letterschilderingen">
-            <figure>
-              <div class="project-media">
-                <img src="images/werk-02.jpg" alt="Korte beschrijving van het werk" loading="lazy">
-              </div>
-              <figcaption>Project 2</figcaption>
-            </figure>
-          </li>
-
-          <li class="project project--square" data-category="logos">
-            <figure>
-              <div class="project-media">
-                <img src="images/werk-03.jpg" alt="Korte beschrijving van het werk" loading="lazy">
-              </div>
-              <figcaption>Project 3</figcaption>
-            </figure>
-          </li>
-
-          <li class="project project--tall" data-category="kalligrafie">
-            <figure>
-              <div class="project-media">
-                <img src="images/werk-04.jpg" alt="Korte beschrijving van het werk" loading="lazy">
-              </div>
-              <figcaption>Project 4</figcaption>
-            </figure>
-          </li>
-
-          <li class="project project--wide" data-category="logos">
-            <figure>
-              <div class="project-media">
-                <img src="images/werk-05.jpg" alt="Korte beschrijving van het werk" loading="lazy">
-              </div>
-              <figcaption>Project 5</figcaption>
-            </figure>
-          </li>
-
-          <li class="project project--square" data-category="letterschilderingen">
-            <figure>
-              <div class="project-media">
-                <img src="images/werk-06.jpg" alt="Korte beschrijving van het werk" loading="lazy">
-              </div>
-              <figcaption>Project 6</figcaption>
-            </figure>
-          </li>
-
+      <div class="work-intro">
+        <ul class="filters">
+          <li><button type="button" data-filter="kalligrafie" aria-pressed="false">Kalligrafie</button></li>
+          <li><button type="button" data-filter="letterschilderingen" aria-pressed="false">Letterschilderingen</button></li>
+          <li><button type="button" data-filter="logos" aria-pressed="false">Logo's</button></li>
         </ul>
 
-        <button type="button" class="carousel-button carousel-button--prev" aria-label="Vorige">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
-        </button>
-        <button type="button" class="carousel-button carousel-button--next" aria-label="Volgende">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
-        </button>
+        <p class="work-tagline">
+          Letters met de hand gemaakt, voor op papier, op de muur en in een merk.
+        </p>
       </div>
 
-      <a href="#top" class="work-mark" aria-label="Marija van Velzen">
-        <img src="images/favicon.png" alt="">
-      </a>
+      <div class="carousel">
+        <div class="carousel-viewport">
+          <ul class="carousel-track">
+
+            <li class="project project--square" data-category="kalligrafie">
+              <figure>
+                <div class="project-media">
+                  <img src="images/werk-01.jpg" alt="Korte beschrijving van het werk" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="project-title">Project 1</span>
+                  <span class="project-type">Kalligrafie</span>
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="project project--wide" data-category="letterschilderingen">
+              <figure>
+                <div class="project-media">
+                  <img src="images/werk-02.jpg" alt="Korte beschrijving van het werk" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="project-title">Project 2</span>
+                  <span class="project-type">Letterschildering</span>
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="project project--square" data-category="logos">
+              <figure>
+                <div class="project-media">
+                  <img src="images/werk-03.jpg" alt="Korte beschrijving van het werk" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="project-title">Project 3</span>
+                  <span class="project-type">Logo</span>
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="project project--tall" data-category="kalligrafie">
+              <figure>
+                <div class="project-media">
+                  <img src="images/werk-04.jpg" alt="Korte beschrijving van het werk" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="project-title">Project 4</span>
+                  <span class="project-type">Kalligrafie</span>
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="project project--wide" data-category="logos">
+              <figure>
+                <div class="project-media">
+                  <img src="images/werk-05.jpg" alt="Korte beschrijving van het werk" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="project-title">Project 5</span>
+                  <span class="project-type">Logo</span>
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="project project--tall" data-category="letterschilderingen">
+              <figure>
+                <div class="project-media">
+                  <img src="images/werk-06.jpg" alt="Korte beschrijving van het werk" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="project-title">Project 6</span>
+                  <span class="project-type">Letterschildering</span>
+                </figcaption>
+              </figure>
+            </li>
+
+          </ul>
+        </div>
+
+        <div class="carousel-controls">
+          <p class="carousel-count" aria-live="polite">
+            <span class="carousel-current">01</span>
+            <span class="carousel-total">/ 06</span>
+          </p>
+
+          <div class="carousel-progress" aria-hidden="true"><span></span></div>
+
+          <div class="carousel-buttons">
+            <button type="button" class="carousel-button" data-direction="-1" aria-label="Vorige">
+              <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8H2M9 1 2 8l7 7"/></svg>
+            </button>
+            <button type="button" class="carousel-button" data-direction="1" aria-label="Volgende">
+              <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h29M23 1l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
 
     </section>
 
@@ -147,13 +180,17 @@
 
 
   <footer class="site-footer">
+    <a href="#top" class="site-mark" aria-label="Naar boven">
+      <img src="images/favicon.png" alt="">
+    </a>
     <p>&copy; 2026 Marija van Velzen</p>
-    <a href="#top">Naar boven</a>
   </footer>
 
 
+  <div class="cursor" aria-hidden="true">Bekijk</div>
+
   <dialog class="lightbox" aria-label="Werk vergroot">
-    <button type="button" class="lightbox-close" aria-label="Sluiten">Sluiten</button>
+    <button type="button" class="lightbox-close">Sluiten</button>
     <figure>
       <div class="lightbox-media"></div>
       <figcaption></figcaption>
