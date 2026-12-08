@@ -2,151 +2,189 @@
    Marija van Velzen - main.js
    ========================================================================== */
 
+const viewport = document.querySelector(".carousel-viewport");
 const track    = document.querySelector(".carousel-track");
-const prevBtn  = document.querySelector(".carousel-button--prev");
-const nextBtn  = document.querySelector(".carousel-button--next");
+const current  = document.querySelector(".carousel-current");
+const total    = document.querySelector(".carousel-total");
+const progress = document.querySelector(".carousel-progress span");
 const filters  = document.querySelector(".filters");
 const lightbox = document.querySelector(".lightbox");
+const cursor   = document.querySelector(".cursor");
 
 const projects = [...track.children];
+
+let visible = projects;
+let items = [];
+let setLength = 0;
+let index = 0;
+let offset = 0;
 let activeFilter = null;
 
 
-/* Afbeeldingen die (nog) niet bestaan: placeholder laten staan
+/* Ontbrekende foto's: het lege vlak blijft staan
    ========================================================================== */
 
-track.addEventListener(
+document.addEventListener(
   "error",
-  (event) => event.target.tagName === "IMG" && event.target.remove(),
+  (event) => event.target.closest?.(".project-media") && event.target.remove(),
   true
 );
 
 
-/* Carrousel (oneindig rond)
+/* Carrousel
    ========================================================================== */
 
-function setWidth() {
-  const first = track.querySelector("[data-set='1']");
-  const second = track.querySelector("[data-set='2']");
-  return second.offsetLeft - first.offsetLeft;
+const pad = (number) => String(number).padStart(2, "0");
+
+function setOffset(value, animate = true) {
+  offset = value;
+  track.classList.toggle("is-jumping", !animate);
+  track.style.transform = `translateX(${offset}px)`;
+
+  if (!animate) {
+    track.offsetWidth;
+    track.classList.remove("is-jumping");
+  }
 }
 
-function snapOffset() {
-  return parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+function update(animate = true) {
+  setOffset(-items[index].offsetLeft, animate);
+
+  const position = (index % visible.length) + 1;
+  current.textContent = pad(position);
+  total.textContent = `/ ${pad(visible.length)}`;
+  progress.style.width = `${(position / visible.length) * 100}%`;
 }
 
-function jump(left) {
-  track.style.scrollSnapType = "none";
-  track.scrollLeft = left;
-  track.offsetWidth;
-  track.style.scrollSnapType = "";
-}
-
-function render() {
-  const visible = projects.filter(
-    (p) => !activeFilter || p.dataset.category === activeFilter
+function render(start = 0) {
+  visible = projects.filter(
+    (project) => !activeFilter || project.dataset.category === activeFilter
   );
 
+  // Herhaal de reeks tot hij breder is dan het scherm, zodat hij rond kan lopen
   track.replaceChildren(...visible);
-
-  // Herhaal de reeks tot hij breder is dan het scherm
-  const base = track.scrollWidth;
-  const repeats = Math.max(1, Math.ceil(track.clientWidth / base));
+  const repeats = Math.max(1, Math.ceil(viewport.clientWidth / track.scrollWidth));
   const set = Array.from({ length: repeats }, () => visible).flat();
 
-  const items = [0, 1, 2].flatMap((n) =>
-    set.map((p, i) => {
-      const item = n === 1 && i < visible.length ? p : p.cloneNode(true);
-      if (item !== p) {
-        item.setAttribute("aria-hidden", "true");
-      }
-      if (i === 0) item.dataset.set = n;
-      else delete item.dataset.set;
-      return item;
+  items = [0, 1, 2].flatMap((copy) =>
+    set.map((project, i) => {
+      if (copy === 1 && i < visible.length) return project;
+
+      const clone = project.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      return clone;
     })
   );
 
   track.replaceChildren(...items);
-  jump(track.querySelector("[data-set='1']").offsetLeft - snapOffset());
+  setLength = set.length;
+  index = setLength + start;
+  update(false);
 }
 
-function keepInLoop() {
-  const width = setWidth();
-  const start = track.querySelector("[data-set='1']").offsetLeft - snapOffset();
+function normalize() {
+  if (index < setLength) index += setLength;
+  else if (index >= setLength * 2) index -= setLength;
+  else return;
 
-  if (track.scrollLeft < start - width / 2) jump(track.scrollLeft + width);
-  if (track.scrollLeft > start + width / 2) jump(track.scrollLeft - width);
+  update(false);
 }
 
-function step(direction) {
-  const position = track.scrollLeft + snapOffset();
-  const items = [...track.children];
-
-  const target = direction > 0
-    ? items.find((item) => item.offsetLeft > position + 2)
-    : items.reverse().find((item) => item.offsetLeft < position - 2);
-
-  if (target) {
-    track.scrollTo({ left: target.offsetLeft - snapOffset(), behavior: "smooth" });
-  }
+function go(direction) {
+  if (index + direction < 0 || index + direction >= items.length) normalize();
+  index += direction;
+  update();
 }
 
-let scrollTimer;
-track.addEventListener("scroll", () => {
-  clearTimeout(scrollTimer);
-  scrollTimer = setTimeout(keepInLoop, 150);
+track.addEventListener("transitionend", (event) => {
+  if (event.target === track) normalize();
 });
 
-prevBtn.addEventListener("click", () => step(-1));
-nextBtn.addEventListener("click", () => step(1));
+document.querySelectorAll(".carousel-button").forEach((button) => {
+  button.addEventListener("click", () => go(Number(button.dataset.direction)));
+});
 
 document.addEventListener("keydown", (event) => {
-  if (lightbox.open || event.target.closest("input, textarea")) return;
-  if (event.key === "ArrowLeft") step(-1);
-  if (event.key === "ArrowRight") step(1);
+  if (lightbox.open) return;
+  if (event.key === "ArrowLeft") go(-1);
+  if (event.key === "ArrowRight") go(1);
 });
 
 let resizeTimer;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(render, 200);
+  resizeTimer = setTimeout(() => render(index % visible.length), 200);
 });
 
 
-/* Slepen met de muis
+/* Slepen en swipen
    ========================================================================== */
 
 let drag = null;
 
-track.addEventListener("pointerdown", (event) => {
-  if (event.pointerType !== "mouse") return;
-  drag = { x: event.clientX, left: track.scrollLeft, moved: false };
+viewport.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0) return;
+  normalize();
+  drag = { x: event.clientX, start: offset, distance: 0 };
+  track.classList.add("is-dragging");
 });
 
 window.addEventListener("pointermove", (event) => {
   if (!drag) return;
 
-  const distance = event.clientX - drag.x;
-  if (Math.abs(distance) > 5 && !drag.moved) {
-    drag.moved = true;
-    track.classList.add("is-dragging");
-  }
-  if (drag.moved) track.scrollLeft = drag.left - distance;
+  drag.distance = event.clientX - drag.x;
+  setOffset(drag.start + drag.distance, false);
 });
 
 window.addEventListener("pointerup", () => {
   if (!drag) return;
+  track.classList.remove("is-dragging");
 
-  if (drag.moved) {
-    track.classList.remove("is-dragging");
-    step(track.scrollLeft > drag.left ? 1 : -1);
+  if (Math.abs(drag.distance) > 40) {
+    // Spring naar het project dat het dichtst bij de linkerkant staat
+    const nearest = items.reduce((best, item, i) =>
+      Math.abs(item.offsetLeft + offset) < Math.abs(items[best].offsetLeft + offset) ? i : best
+    , index);
+
+    const direction = drag.distance < 0 ? 1 : -1;
+    index = nearest === index ? index + direction : nearest;
   }
+
+  update();
   setTimeout(() => (drag = null));
 });
+
+window.addEventListener("pointercancel", () => {
+  if (!drag) return;
+  track.classList.remove("is-dragging");
+  update();
+  drag = null;
+});
+
+
+/* Cursor
+   ========================================================================== */
+
+window.addEventListener("pointermove", (event) => {
+  if (event.pointerType !== "mouse") return;
+
+  cursor.style.translate = `${event.clientX}px ${event.clientY}px`;
+  cursor.classList.toggle(
+    "is-visible",
+    Boolean(event.target.closest(".project")) && !drag?.distance
+  );
+});
+
+document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
 
 
 /* Filters
    ========================================================================== */
+
+filters.querySelectorAll("button").forEach((button) => {
+  const count = projects.filter((p) => p.dataset.category === button.dataset.filter).length;
+  button.insertAdjacentHTML("beforeend", `<sup>${count}</sup>`);
+});
 
 filters.addEventListener("click", (event) => {
   const button = event.target.closest("button");
@@ -160,7 +198,10 @@ filters.addEventListener("click", (event) => {
   });
   filters.classList.toggle("is-filtered", Boolean(activeFilter));
 
-  track.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: "ease-out" });
+  track.animate(
+    [{ opacity: 0, translate: "40px 0" }, { opacity: 1, translate: "0 0" }],
+    { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+  );
   render();
 });
 
@@ -168,16 +209,19 @@ filters.addEventListener("click", (event) => {
 /* Lightbox
    ========================================================================== */
 
-track.addEventListener("click", (event) => {
+viewport.addEventListener("click", (event) => {
   const project = event.target.closest(".project");
-  if (!project || drag?.moved) return;
+  if (!project || Math.abs(drag?.distance ?? 0) > 5) return;
 
   const media = lightbox.querySelector(".lightbox-media");
   media.className = `lightbox-media ${project.className}`;
   media.replaceChildren(project.querySelector(".project-media").cloneNode(true));
-  lightbox.querySelector("figcaption").textContent =
-    project.querySelector("figcaption").textContent;
 
+  lightbox.querySelector("figcaption").replaceChildren(
+    ...[...project.querySelector("figcaption").children].map((el) => el.cloneNode(true))
+  );
+
+  cursor.classList.remove("is-visible");
   lightbox.showModal();
 });
 
@@ -205,7 +249,7 @@ const observer = new IntersectionObserver(
   { rootMargin: "-45% 0px -45% 0px" }
 );
 
-document.querySelectorAll("main section[id]").forEach((s) => observer.observe(s));
+document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
 
 
 render();
