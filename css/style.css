@@ -12,10 +12,12 @@
   --color-muted:       #8a8a8a;
   --color-line:        #e4e4e4;
   --color-faded:       #c4c4c4;
+  --color-dark:        #0e0e0e;
+  --color-dark-text:   #bdbdbd;
   --color-placeholder: #e3ebee;
 
-  --font-sans:  "Bricolage Grotesque", Arial, Helvetica, sans-serif;
-  --font-serif: "Instrument Sans", Arial, Helvetica, sans-serif;
+  --font-sans:  "gill-sans-nova", "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+  --font-serif: "gill-sans-nova", "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
 
   --text-small: 15px;
   --text-base:  clamp(17px, 1.15vw, 21px);
@@ -24,6 +26,7 @@
   --gutter:         clamp(20px, 2.9vw, 56px);
   --gap:            clamp(14px, 2vw, 36px);
   --project-height: clamp(260px, 46vh, 620px);
+  --space-work:     clamp(64px, 20vh, 220px);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -118,7 +121,7 @@ ul {
   backdrop-filter: blur(8px);
   font-size: var(--text-large);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.008em;
 }
 
 .site-nav {
@@ -216,7 +219,7 @@ main {
 
 .categories a[aria-current] {
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.004em;
 }
 
 .page-title {
@@ -224,7 +227,7 @@ main {
   font-size: clamp(44px, 7vw, 132px);
   font-weight: 700;
   line-height: 0.95;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.018em;
 }
 
 .contact-lead {
@@ -232,7 +235,7 @@ main {
   margin: 0;
   font-size: clamp(18px, 1.5vw, 26px);
   line-height: 1.35;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.004em;
 }
 
 .text-link {
@@ -246,8 +249,7 @@ main {
 .work {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(40px, 7vh, 96px);
+  gap: var(--space-work);
   padding-bottom: clamp(24px, 4vh, 48px);
 }
 
@@ -379,7 +381,7 @@ main {
 .category {
   display: flex;
   flex-direction: column;
-  gap: clamp(40px, 7vh, 96px);
+  gap: var(--space-work);
 }
 
 .grid {
@@ -458,7 +460,7 @@ main {
   margin-top: clamp(28px, 5vh, 56px);
   font-size: clamp(19px, 1.6vw, 28px);
   line-height: 1.35;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.006em;
 }
 
 .about-text p {
@@ -500,7 +502,7 @@ main {
   font-size: clamp(30px, 4.6vw, 84px);
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.014em;
 }
 
 .contact-list li {
@@ -577,27 +579,46 @@ main {
 /* Footer
    ========================================================================== */
 
-.site-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding: 40px var(--gutter) clamp(28px, 5vh, 52px);
-  font-size: 14px;
-  color: var(--color-muted);
-}
-
-.site-footer p {
-  margin: 0;
+.site-mark {
+  display: inline-block;
 }
 
 .site-mark img {
-  width: clamp(40px, 2.8vw, 54px);
+  width: clamp(48px, 3.6vw, 72px);
+  filter: brightness(0) invert(1);
   transform-origin: left bottom;
   transition: transform 0.5s var(--ease);
 }
 
 .site-mark:hover img {
   transform: scale(1.6);
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--gap);
+  margin-top: clamp(48px, 8vh, 96px);
+  padding: clamp(56px, 10vh, 96px) var(--gutter);
+  background: var(--color-dark);
+  color: var(--color-dark-text);
+  font-size: var(--text-small);
+  line-height: 2.1;
+}
+
+.footer-list {
+  text-align: right;
+}
+
+.footer-list a {
+  background: linear-gradient(currentColor, currentColor) left 85% / 0 1px no-repeat;
+  transition: color 0.3s, background-size 0.45s var(--ease);
+}
+
+.footer-list a:hover {
+  color: var(--color-bg);
+  background-size: 100% 1px;
 }
 
 
@@ -680,8 +701,8 @@ main {
     font-size: 17px;
   }
 
-  .work {
-    gap: 36px;
+  :root {
+    --space-work: 40px;
   }
 
   .work-intro {
@@ -689,7 +710,7 @@ main {
   }
 
   .work-tagline {
-    text-align: left;
+    display: none;
   }
 
   .categories {
@@ -714,4 +735,29 @@ main {
   .facts {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* Iconen
+   ========================================================================== */
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: top;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.icon-dot {
+  fill: currentColor;
+  stroke: none;
 }
