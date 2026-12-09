@@ -128,7 +128,8 @@ ul {
 }
 
 .site-nav:has([aria-current]) a:not([aria-current]) {
-  color: var(--color-faded);
+  font-weight: 400;
+  color: var(--color-muted);
 }
 
 .site-nav:has([aria-current]) a:not([aria-current]):hover {
@@ -136,7 +137,7 @@ ul {
 }
 
 .site-nav a[aria-current] {
-  font-size: 1.2em;
+  font-weight: 700;
 }
 
 .site-name,
@@ -144,7 +145,7 @@ ul {
 .text-link,
 .contact-list a {
   background: linear-gradient(currentColor, currentColor) left 95% / 0 2px no-repeat;
-  transition: color 0.3s, font-size 0.4s var(--ease), background-size 0.45s var(--ease);
+  transition: color 0.3s, background-size 0.45s var(--ease);
 }
 
 .site-name:hover,
@@ -226,15 +227,6 @@ main {
   letter-spacing: -0.045em;
 }
 
-.page-intro {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: var(--gap);
-  padding: clamp(48px, 10vh, 120px) var(--gutter) clamp(40px, 7vh, 80px);
-}
-
-.page-lead,
 .contact-lead {
   max-width: 26em;
   margin: 0;
@@ -384,16 +376,35 @@ main {
 /* Raster (categoriepagina's)
    ========================================================================== */
 
+.category {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 7vh, 96px);
+}
+
 .grid {
-  columns: 3 320px;
-  column-gap: var(--gap);
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(40px, 6vh, 64px) var(--gap);
   padding: 0 var(--gutter) clamp(48px, 8vh, 96px);
 }
 
+.grid::after {
+  content: "";
+  flex-grow: 10;
+}
+
 .grid .project {
-  break-inside: avoid;
-  margin-bottom: clamp(28px, 4vh, 56px);
+  --ratio: 1;
+  flex: var(--ratio) 1 calc(var(--ratio) * 300px);
   animation: rise 0.9s var(--ease) both;
+}
+
+.grid .project--wide { --ratio: 1.5; }
+.grid .project--tall { --ratio: 0.8; }
+
+.grid .project-type {
+  display: none;
 }
 
 .grid .project:nth-child(2) { animation-delay: 0.08s; }
@@ -405,6 +416,15 @@ main {
     opacity: 0;
     transform: translateY(24px);
   }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 
@@ -679,7 +699,10 @@ main {
     font-size: 16px;
   }
 
-  .page-intro,
+  .grid .project {
+    flex-basis: 100%;
+  }
+
   .about {
     grid-template-columns: 1fr;
   }
