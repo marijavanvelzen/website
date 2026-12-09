@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Over | Marija van Velzen</title>
+  <meta name="description" content="Over Marija van Velzen: wie ze is en waarom ze met letters werkt.">
+
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Instrument+Sans:ital,wght@0,400;1,400&display=swap">
+
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <script src="js/main.js?v=7" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="site-name">Marija van Velzen</a>
+
+    <nav class="site-nav" aria-label="Hoofdmenu">
+      <a href="index.html">Werk</a>
+      <a href="over.html" aria-current="page">Over</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+
+  <main class="about">
+
+    <div class="about-media">
+      <img src="images/over.jpg" alt="Marija aan het werk">
+    </div>
+
+    <div class="about-content">
+      <h1 class="page-title">Over</h1>
+
+      <div class="about-text">
+        <p>
+          Hier komt een korte tekst over Marija: waarom ze met letters werkt,
+          wat ze mooi vindt aan handwerk en wat mensen mogen verwachten als ze
+          met haar samenwerken.
+        </p>
+        <p>
+          Een tweede alinea kan gaan over haar werkwijze, opleiding of de
+          opdrachten die ze graag doet.
+        </p>
+      </div>
+
+      <dl class="facts">
+        <div>
+          <dt>Werkt met</dt>
+          <dd>Pen, penseel, inkt en verf</dd>
+        </div>
+        <div>
+          <dt>Voor</dt>
+          <dd>Particulieren, winkels en bedrijven</dd>
+        </div>
+        <div>
+          <dt>Gevestigd in</dt>
+          <dd>Plaatsnaam</dd>
+        </div>
+      </dl>
+
+      <a href="contact.html" class="text-link">Samen iets maken? Neem contact op</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <a href="index.html" class="site-mark" aria-label="Naar de homepagina">
+      <img src="images/favicon.png" alt="">
+    </a>
+    <p>&copy; 2026 Marija van Velzen</p>
+  </footer>
+
+
+  <div class="cursor" aria-hidden="true">Bekijk</div>
+
+  <dialog class="lightbox" aria-label="Werk vergroot">
+    <button type="button" class="lightbox-close">Sluiten</button>
+
+    <figure>
+      <div class="lightbox-media"></div>
+      <figcaption></figcaption>
+    </figure>
+
+    <div class="lightbox-buttons">
+      <button type="button" class="arrow-button" data-direction="-1" aria-label="Vorige">
+        <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8H2M9 1 2 8l7 7"/></svg>
+      </button>
+      <button type="button" class="arrow-button" data-direction="1" aria-label="Volgende">
+        <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h29M23 1l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+</body>
+</html>
