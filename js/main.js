@@ -67,13 +67,6 @@ function buildProject(project, index) {
   img.loading = "lazy";
   media.append(img);
 
-  if (project.fotos.length > 1) {
-    const badge = document.createElement("span");
-    badge.className = "project-badge";
-    badge.textContent = `1 / ${project.fotos.length}`;
-    media.append(badge);
-  }
-
   const caption = document.createElement("figcaption");
   const title = document.createElement("span");
   title.className = "project-title";
@@ -106,6 +99,12 @@ function showSlide() {
   img.src = `images/${photo}`;
   img.alt = project.titel;
   frame.append(img);
+
+  // Pijltjes in de foto bij projecten met meerdere foto's
+  const total = project.fotos.length;
+  if (number > 1) frame.append(photoArrow(-1));
+  if (number < total) frame.append(photoArrow(1));
+
   media.replaceChildren(frame);
   if (img.complete) applyRatio(img);
 
@@ -115,15 +114,25 @@ function showSlide() {
 
   const type = document.createElement("span");
   type.className = "project-type";
-  type.textContent = project.fotos.length > 1
-    ? `${number} / ${project.fotos.length}`
-    : LABELS[project.categorie] ?? "";
+  type.textContent = LABELS[project.categorie] ?? "";
 
   lightbox.querySelector("figcaption").replaceChildren(title, type);
 
   // Volgende foto alvast laden
   const next = slides[(slideIndex + 1) % slides.length];
   new Image().src = `images/${next.photo}`;
+}
+
+function photoArrow(direction) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "photo-arrow";
+  button.dataset.photo = direction;
+  button.setAttribute("aria-label", direction > 0 ? "Volgende foto" : "Vorige foto");
+  button.innerHTML = direction > 0
+    ? '<svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h29M23 1l7 7-7 7"/></svg>'
+    : '<svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8H2M9 1 2 8l7 7"/></svg>';
+  return button;
 }
 
 function openLightbox(projects, index) {
@@ -133,9 +142,10 @@ function openLightbox(projects, index) {
   slideIndex = slides.findIndex((slide) => slide.project === projects[index]);
   showSlide();
 
-  lightbox.querySelector(".lightbox-buttons").hidden = slides.length < 2;
+  lightbox.querySelector(".lightbox-buttons").hidden = projects.length < 2;
   cursor.classList.remove("is-visible");
   lightbox.showModal();
+  lightbox.focus();
 }
 
 function stepLightbox(direction) {
@@ -143,12 +153,28 @@ function stepLightbox(direction) {
   showSlide();
 }
 
+// Naar de eerste foto van het vorige of volgende project
+function stepProject(direction) {
+  const current = slides[slideIndex].project;
+  let i = slideIndex;
+
+  do {
+    i = (i + direction + slides.length) % slides.length;
+  } while (slides[i].project === current && i !== slideIndex);
+
+  const target = slides[i].project;
+  slideIndex = slides.findIndex((slide) => slide.project === target);
+  showSlide();
+}
+
 let lightboxClick = true;
 
 lightbox.addEventListener("click", (event) => {
+  const photoButton = event.target.closest("[data-photo]");
   const button = event.target.closest("[data-direction]");
 
-  if (button) stepLightbox(Number(button.dataset.direction));
+  if (photoButton) stepLightbox(Number(photoButton.dataset.photo));
+  else if (button) stepProject(Number(button.dataset.direction));
   else if (event.target.closest(".lightbox-close")) lightbox.close();
   else if (event.target === lightbox && lightboxClick) lightbox.close();
 });
@@ -269,7 +295,11 @@ if (viewport) {
   let loadTimer;
   track.addEventListener(
     "load",
-    () => {
+    (event) => {
+      // Alleen opnieuw uitlijnen als een origineel project zijn foto krijgt,
+      // niet bij de kopieën (anders blijft hij zichzelf opbouwen)
+      if (event.target.closest("[aria-hidden]")) return;
+
       clearTimeout(loadTimer);
       loadTimer = setTimeout(() => {
         if (!drag) render(index % projects.length);
