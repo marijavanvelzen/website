@@ -698,6 +698,10 @@ main {
   color: var(--color-text);
 }
 
+.lightbox:focus {
+  outline: none;
+}
+
 .lightbox[open] {
   display: grid;
   place-items: center;
