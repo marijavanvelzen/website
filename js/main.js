@@ -22,49 +22,159 @@ document.querySelectorAll(".project-media img, .about-media img").forEach((img) 
 });
 
 
+/* Verhouding van elke foto overnemen, zodat de hele foto te zien is
+   ========================================================================== */
+
+function applyRatio(img) {
+  const project = img.closest(".project, .lightbox-media");
+  if (!project || !img.naturalWidth) return;
+
+  project.style.setProperty("--ratio", (img.naturalWidth / img.naturalHeight).toFixed(4));
+}
+
+document.addEventListener(
+  "load",
+  (event) => event.target.tagName === "IMG" && applyRatio(event.target),
+  true
+);
+
+document.querySelectorAll(".project img").forEach((img) => {
+  if (img.complete) applyRatio(img);
+});
+
+
+/* Projecten opbouwen uit projecten.js
+   ========================================================================== */
+
+const LABELS = {
+  kalligrafie: "Kalligrafie",
+  letterschilderingen: "Letterschildering",
+  logos: "Logo"
+};
+
+function buildProject(project, index) {
+  const item = document.createElement("li");
+  item.className = "project";
+  item.dataset.index = index;
+
+  const figure = document.createElement("figure");
+  const media = document.createElement("div");
+  media.className = "project-media";
+
+  const img = document.createElement("img");
+  img.src = `images/${project.fotos[0]}`;
+  img.alt = project.titel;
+  img.loading = "lazy";
+  media.append(img);
+
+  if (project.fotos.length > 1) {
+    const badge = document.createElement("span");
+    badge.className = "project-badge";
+    badge.textContent = `1 / ${project.fotos.length}`;
+    media.append(badge);
+  }
+
+  const caption = document.createElement("figcaption");
+  const title = document.createElement("span");
+  title.className = "project-title";
+  title.textContent = project.titel;
+  const type = document.createElement("span");
+  type.className = "project-type";
+  type.textContent = LABELS[project.categorie] ?? "";
+  caption.append(title, type);
+
+  figure.append(media, caption);
+  item.append(figure);
+  return item;
+}
+
+
 /* Lightbox
    ========================================================================== */
 
-let gallery = [];
-let galleryIndex = 0;
+let slides = [];
+let slideIndex = 0;
 
-function showProject() {
-  const project = gallery[galleryIndex];
+function showSlide() {
+  const { project, photo, number } = slides[slideIndex];
   const media = lightbox.querySelector(".lightbox-media");
 
-  media.className = `lightbox-media ${project.className}`;
-  media.replaceChildren(project.querySelector(".project-media").cloneNode(true));
+  const frame = document.createElement("div");
+  frame.className = "project-media";
 
-  lightbox.querySelector("figcaption").replaceChildren(
-    ...[...project.querySelector("figcaption").children].map((el) => el.cloneNode(true))
-  );
+  const img = new Image();
+  img.src = `images/${photo}`;
+  img.alt = project.titel;
+  frame.append(img);
+  media.replaceChildren(frame);
+  if (img.complete) applyRatio(img);
+
+  const title = document.createElement("span");
+  title.className = "project-title";
+  title.textContent = project.titel;
+
+  const type = document.createElement("span");
+  type.className = "project-type";
+  type.textContent = project.fotos.length > 1
+    ? `${number} / ${project.fotos.length}`
+    : LABELS[project.categorie] ?? "";
+
+  lightbox.querySelector("figcaption").replaceChildren(title, type);
+
+  // Volgende foto alvast laden
+  const next = slides[(slideIndex + 1) % slides.length];
+  new Image().src = `images/${next.photo}`;
 }
 
 function openLightbox(projects, index) {
-  gallery = projects;
-  galleryIndex = index;
-  showProject();
+  slides = projects.flatMap((project) =>
+    project.fotos.map((photo, i) => ({ project, photo, number: i + 1 }))
+  );
+  slideIndex = slides.findIndex((slide) => slide.project === projects[index]);
+  showSlide();
 
-  lightbox.querySelector(".lightbox-buttons").hidden = gallery.length < 2;
+  lightbox.querySelector(".lightbox-buttons").hidden = slides.length < 2;
   cursor.classList.remove("is-visible");
   lightbox.showModal();
 }
 
 function stepLightbox(direction) {
-  galleryIndex = (galleryIndex + direction + gallery.length) % gallery.length;
-  showProject();
+  slideIndex = (slideIndex + direction + slides.length) % slides.length;
+  showSlide();
 }
+
+let lightboxClick = true;
 
 lightbox.addEventListener("click", (event) => {
   const button = event.target.closest("[data-direction]");
 
   if (button) stepLightbox(Number(button.dataset.direction));
-  else if (event.target === lightbox || event.target.closest(".lightbox-close")) lightbox.close();
+  else if (event.target.closest(".lightbox-close")) lightbox.close();
+  else if (event.target === lightbox && lightboxClick) lightbox.close();
 });
 
 lightbox.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") stepLightbox(-1);
   if (event.key === "ArrowRight") stepLightbox(1);
+});
+
+// Swipen in de lightbox
+let swipe = null;
+
+lightbox.addEventListener("pointerdown", (event) => {
+  if (event.target.closest("button")) return;
+  swipe = { x: event.clientX, y: event.clientY };
+});
+
+lightbox.addEventListener("pointerup", (event) => {
+  if (!swipe) return;
+
+  const dx = event.clientX - swipe.x;
+  const dy = event.clientY - swipe.y;
+  lightboxClick = Math.abs(dx) < 10 && Math.abs(dy) < 10;
+
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) stepLightbox(dx < 0 ? 1 : -1);
+  swipe = null;
 });
 
 
@@ -74,11 +184,17 @@ lightbox.addEventListener("keydown", (event) => {
 const grid = document.querySelector(".grid");
 
 if (grid) {
-  const projects = [...grid.querySelectorAll(".project")];
+  const projects = PROJECTEN.filter((p) => p.categorie === grid.dataset.categorie);
+
+  if (projects.length) {
+    grid.replaceChildren(...projects.map(buildProject));
+  } else {
+    grid.innerHTML = '<li class="grid-empty">Binnenkort meer werk.</li>';
+  }
 
   grid.addEventListener("click", (event) => {
-    const project = event.target.closest(".project");
-    if (project) openLightbox(projects, projects.indexOf(project));
+    const item = event.target.closest(".project");
+    if (item) openLightbox(projects, Number(item.dataset.index));
   });
 }
 
@@ -89,10 +205,10 @@ if (grid) {
 const viewport = document.querySelector(".carousel-viewport");
 
 if (viewport) {
-  const track    = viewport.querySelector(".carousel-track");
+  const track = viewport.querySelector(".carousel-track");
 
-  const projects = [...track.children];
-  projects.forEach((project, i) => (project.dataset.index = i));
+  const homeProjects = PROJECTEN.filter((p) => p.opHome);
+  const projects = homeProjects.map(buildProject);
 
   let items = [];
   let setLength = 0;
@@ -149,6 +265,18 @@ if (viewport) {
     index += direction;
     update();
   };
+
+  let loadTimer;
+  track.addEventListener(
+    "load",
+    () => {
+      clearTimeout(loadTimer);
+      loadTimer = setTimeout(() => {
+        if (!drag) render(index % projects.length);
+      }, 100);
+    },
+    true
+  );
 
   track.addEventListener("transitionend", (event) => {
     if (event.target === track) normalize();
@@ -214,7 +342,7 @@ if (viewport) {
     const project = event.target.closest(".project");
     if (!project || Math.abs(drag?.distance ?? 0) > 5) return;
 
-    openLightbox(projects, Number(project.dataset.index));
+    openLightbox(homeProjects, Number(project.dataset.index));
   });
 
   render();
