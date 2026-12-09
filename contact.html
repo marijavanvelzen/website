@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact | Marija van Velzen</title>
+  <meta name="description" content="Neem contact op met Marija van Velzen voor kalligrafie, letterschilderingen of een logo.">
+
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Instrument+Sans:ital,wght@0,400;1,400&display=swap">
+
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <script src="js/main.js?v=7" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="site-name">Marija van Velzen</a>
+
+    <nav class="site-nav" aria-label="Hoofdmenu">
+      <a href="index.html">Werk</a>
+      <a href="over.html">Over</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+
+  <main class="contact">
+
+    <h1 class="page-title">Contact</h1>
+
+    <p class="contact-lead">
+      Heb je een idee voor een kaart, een raam, een gevel of een logo?
+      Stuur een berichtje, dan denk ik graag met je mee.
+    </p>
+
+    <ul class="contact-list">
+      <li>
+        <a href="mailto:hallo@marijavanvelzen.nl">hallo@marijavanvelzen.nl</a>
+        <button type="button" class="copy-button" data-copy="hallo@marijavanvelzen.nl">Kopieer</button>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </li>
+    </ul>
+
+  </main>
+
+  <footer class="site-footer">
+    <a href="index.html" class="site-mark" aria-label="Naar de homepagina">
+      <img src="images/favicon.png" alt="">
+    </a>
+    <p>&copy; 2026 Marija van Velzen</p>
+  </footer>
+
+
+  <div class="cursor" aria-hidden="true">Bekijk</div>
+
+  <dialog class="lightbox" aria-label="Werk vergroot">
+    <button type="button" class="lightbox-close">Sluiten</button>
+
+    <figure>
+      <div class="lightbox-media"></div>
+      <figcaption></figcaption>
+    </figure>
+
+    <div class="lightbox-buttons">
+      <button type="button" class="arrow-button" data-direction="-1" aria-label="Vorige">
+        <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8H2M9 1 2 8l7 7"/></svg>
+      </button>
+      <button type="button" class="arrow-button" data-direction="1" aria-label="Volgende">
+        <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h29M23 1l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+</body>
+</html>
