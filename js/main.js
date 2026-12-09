@@ -90,9 +90,6 @@ const viewport = document.querySelector(".carousel-viewport");
 
 if (viewport) {
   const track    = viewport.querySelector(".carousel-track");
-  const current  = document.querySelector(".carousel-current");
-  const total    = document.querySelector(".carousel-total");
-  const progress = document.querySelector(".carousel-progress span");
 
   const projects = [...track.children];
   projects.forEach((project, i) => (project.dataset.index = i));
@@ -101,8 +98,6 @@ if (viewport) {
   let setLength = 0;
   let index = 0;
   let offset = 0;
-
-  const pad = (number) => String(number).padStart(2, "0");
 
   const setOffset = (value, animate = true) => {
     offset = value;
@@ -117,11 +112,6 @@ if (viewport) {
 
   const update = (animate = true) => {
     setOffset(-items[index].offsetLeft, animate);
-
-    const position = (index % projects.length) + 1;
-    current.textContent = pad(position);
-    total.textContent = `/ ${pad(projects.length)}`;
-    progress.style.width = `${(position / projects.length) * 100}%`;
   };
 
   const render = (start = 0) => {
