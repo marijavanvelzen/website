@@ -271,9 +271,15 @@ main {
   background: var(--color-placeholder);
 }
 
-.project--square .project-media { aspect-ratio: 1 / 1; }
-.project--wide   .project-media { aspect-ratio: 3 / 2; }
-.project--tall   .project-media { aspect-ratio: 4 / 5; }
+/* De verhouding komt uit de foto zelf (main.js); dit zijn alleen
+   de startwaarden zolang er nog geen foto is */
+.project              { --ratio: 1; }
+.project--wide        { --ratio: 1.5; }
+.project--tall        { --ratio: 0.8; }
+
+.project-media {
+  aspect-ratio: var(--ratio);
+}
 
 .project-media img {
   width: 100%;
@@ -294,6 +300,21 @@ main {
   gap: 1em;
   margin-top: 14px;
   font-size: var(--text-small);
+}
+
+.project-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 2px 9px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.85);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid-empty {
+  color: var(--color-muted);
 }
 
 .project-type {
@@ -397,13 +418,9 @@ main {
 }
 
 .grid .project {
-  --ratio: 1;
   flex: var(--ratio) 1 calc(var(--ratio) * 300px);
   animation: rise 0.9s var(--ease) both;
 }
-
-.grid .project--wide { --ratio: 1.5; }
-.grid .project--tall { --ratio: 0.8; }
 
 .grid .project-type {
   display: none;
@@ -449,10 +466,14 @@ main {
   background: var(--color-placeholder);
 }
 
+.about-media:has(img) {
+  aspect-ratio: auto;
+  background: none;
+}
+
 .about-media img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 .about-text {
@@ -675,6 +696,8 @@ main {
    ========================================================================== */
 
 .lightbox {
+  touch-action: pan-y;
+  user-select: none;
   width: 100%;
   max-width: none;
   height: 100%;
